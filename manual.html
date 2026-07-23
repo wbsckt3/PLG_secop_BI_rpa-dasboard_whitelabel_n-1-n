@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Manual de usuario — cómo buscar licitaciones SECOP II en el dashboard: cuenta, plan, verticales UNSPSC, Telegram y ejecución." />
+  <title>Manual — Buscar licitaciones SECOP II</title>
+  <link rel="icon" href="assets/logo-p2l.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --teal: #0d9488;
+      --teal-700: #0f766e;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .toolbar__brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .toolbar__brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, #14b8a6, var(--teal-700));
+    }
+    .btn--ghost {
+      background: #fff; color: var(--teal); border: 2px solid #99f6e4;
+    }
+    .sheet {
+      max-width: 860px;
+      margin: 28px auto 64px;
+      padding: 40px 44px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.03em; }
+    h2 {
+      margin: 32px 0 12px; font-size: 1.2rem; letter-spacing: -0.02em;
+      color: var(--teal); border-bottom: 2px solid #ccfbf1; padding-bottom: 6px;
+    }
+    h3 { margin: 18px 0 8px; font-size: 1.02rem; }
+    p, li { color: var(--muted); }
+    .lead { font-size: 1.05rem; color: var(--ink); margin: 0 0 20px; }
+    .chip {
+      display: inline-block; margin-bottom: 12px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid #99f6e4; color: var(--teal-700);
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    ol.flow, ol.howto { padding-left: 1.2rem; }
+    ol.flow li, ol.howto li, ul li { margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--teal-700);
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+    }
+    th { background: #f0fdfa; color: var(--teal); font-weight: 800; }
+    .note {
+      margin: 16px 0; padding: 14px 16px; border-radius: 12px;
+      background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; font-size: 0.92rem;
+    }
+    .note--warn {
+      background: #fff7ed; border-color: #fed7aa; color: #9a3412;
+    }
+    .footer-note { margin-top: 36px; font-size: 0.82rem; color: #94a3b8; }
+    .toc {
+      margin: 0 0 24px; padding: 16px 18px; border-radius: 12px;
+      background: #f8fafc; border: 1px solid var(--line);
+    }
+    .toc strong { display: block; margin-bottom: 8px; color: var(--ink); }
+    .toc a { color: var(--teal-700); font-weight: 600; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc ol { margin: 0; padding-left: 1.2rem; }
+    @media (max-width: 640px) {
+      .sheet { margin: 16px 12px 48px; padding: 24px 18px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0; padding: 0; border: 0; border-radius: 0; max-width: none;
+      }
+      a { color: inherit; text-decoration: none; }
+      h2 { break-after: avoid; }
+      table, .note { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar__brand">
+      <img src="assets/logo-p2l.png" alt="Refactorii" />
+      <span>Manual SECOP II</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn--ghost btn" href="./">Volver al PLG</a>
+      <a class="btn--ghost btn" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard">Abrir dashboard</a>
+      <button type="button" class="btn" id="printBtn">Descargar / imprimir PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <span class="chip">Manual de usuario</span>
+    <h1>Cómo buscar licitaciones en el dashboard</h1>
+    <p class="lead">
+      Guía paso a paso del producto <strong>Inteligencia comercial · Licitaciones SECOP II</strong>
+      (<code>CompanyRpaDashboardView</code>). Entrada:
+      <a href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard">refactorii.com/p2l-tenant → /rpa-dashboard</a>.
+    </p>
+
+    <nav class="toc" aria-label="Índice">
+      <strong>Índice</strong>
+      <ol>
+        <li><a href="#flujo">Flujo completo</a></li>
+        <li><a href="#cuenta">Paso 1 — Cuenta</a></li>
+        <li><a href="#plan">Paso 2 — Plan y wallet</a></li>
+        <li><a href="#buscar">Paso 3 — Buscar licitaciones</a></li>
+        <li><a href="#verticales">Verticales UNSPSC</a></li>
+        <li><a href="#telegram">Chat ID de Telegram</a></li>
+        <li><a href="#filtros">Filtros avanzados</a></li>
+        <li><a href="#ejecutar">Guardar y ejecutar</a></li>
+        <li><a href="#historial">Historial y resultados</a></li>
+        <li><a href="#tips">Consejos prácticos</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="flujo">1. Flujo completo</h2>
+    <ol class="flow">
+      <li><strong>Login con Google</strong> en el producto RPA SECOP.</li>
+      <li><strong>Crear / completar cuenta</strong> de empresa (nombre, teléfono, responsable).</li>
+      <li><strong>Elegir plan</strong> (Starter, Pro, Pro+ o Enterprise) y pagar con <strong>ePayco</strong>.</li>
+      <li>Abrir la sección <strong>SECOP II — Monitoreo en la nube (Telegram)</strong>.</li>
+      <li>Aplicar una o más <strong>verticales de negocio</strong> (chips UNSPSC).</li>
+      <li>Pegar tu <strong>Chat ID</strong> de <code>@Refactorii_bot</code>.</li>
+      <li>Ajustar departamentos, días hacia atrás y límite de resultados (opcional).</li>
+      <li><strong>Guardar filtros</strong> → <strong>Ejecutar ahora → Telegram</strong>.</li>
+      <li>Revisar la tarjeta de estado y el <strong>historial de consultas</strong>.</li>
+    </ol>
+    <div class="note">
+      <strong>Regla de oro:</strong> 1 ejecución manual = 1 unidad de wallet.
+      Enterprise incluye monitoreo automático cada hora (no descuenta wallet por job horario).
+      Sin plan pagado, la sección SECOP permanece bloqueada.
+    </div>
+
+    <h2 id="cuenta">2. Paso 1 — Datos de cuenta</h2>
+    <p>En el hero del dashboard verás la navegación rápida: <strong>Cuenta → Plan → SECOP</strong>.</p>
+    <ol class="howto">
+      <li>Abre el acordeón <strong>Datos de cuenta</strong>.</li>
+      <li>Completa nombre comercial, teléfono, responsable y correo.</li>
+      <li>Pulsa <strong>Crear cuenta</strong> (o <strong>Guardar datos</strong> si ya existe).</li>
+    </ol>
+    <p>Sin cuenta de empresa no puedes pagar ni configurar filtros SECOP.</p>
+
+    <h2 id="plan">3. Paso 2 — Planes y wallet</h2>
+    <ol class="howto">
+      <li>Abre <strong>Planes y wallet de ejecuciones</strong>.</li>
+      <li>Revisa el estado: plan activo, vigencia y <strong>ejecuciones restantes</strong>.</li>
+      <li>Elige un plan y pulsa <strong>Pagar … con ePayco</strong>.</li>
+      <li>Cuando el pago confirme, la sección SECOP se desbloquea.</li>
+    </ol>
+    <table>
+      <thead>
+        <tr><th>Plan</th><th>Qué incluye</th><th>Cómo buscar</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Starter</strong> · $280.000</td>
+          <td>4 ejecuciones / mes</td>
+          <td>Manual con botón</td>
+        </tr>
+        <tr>
+          <td><strong>Pro</strong> · $560.000</td>
+          <td>8 ejecuciones / mes</td>
+          <td>Manual con botón</td>
+        </tr>
+        <tr>
+          <td><strong>Pro+</strong> · $900.000</td>
+          <td>30 ejecuciones / mes</td>
+          <td>Manual con botón</td>
+        </tr>
+        <tr>
+          <td><strong>Enterprise</strong> · $1.200.000</td>
+          <td>Monitoreo automático cada hora</td>
+          <td>Automático + puedes ejecutar ahora</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="buscar">4. Paso 3 — Buscar licitaciones (SECOP II)</h2>
+    <p>
+      Con plan pagado, abre el acordeón
+      <strong>SECOP II — Monitoreo en la nube (Telegram)</strong>.
+      Ahí configuras <em>qué</em> buscar y <em>dónde</em> recibir las alertas.
+    </p>
+    <div class="note note--warn">
+      Si ves el candado “SECOP bloqueado”, vuelve al paso 2 y completa el pago ePayco.
+      Sin ejecuciones restantes, renueva o sube de plan.
+    </div>
+
+    <h2 id="verticales">5. Verticales de negocio (presets UNSPSC)</h2>
+    <p>
+      En lugar de memorizar códigos, pulsa uno o varios chips. Cada chip
+      <strong>fusiona</strong> palabras clave + segmentos UNSPSC en el campo de keywords.
+      Puedes combinar verticales y luego editar la lista a mano.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Vertical</th><th>UNSPSC (ref.)</th><th>Ejemplos de keywords</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tech &amp; Software</strong></td>
+          <td>8111 / 4323</td>
+          <td>desarrollo de software, MinTIC, nube, transformación digital</td>
+        </tr>
+        <tr>
+          <td><strong>Infraestructura &amp; Obra</strong></td>
+          <td>7210 / 9512</td>
+          <td>vías, alcantarillado, acueducto, pavimentación, obra civil</td>
+        </tr>
+        <tr>
+          <td><strong>Salud &amp; Insumos</strong></td>
+          <td>42 / 51</td>
+          <td>medicamentos, dispositivos médicos, reactivos, equipo médico</td>
+        </tr>
+        <tr>
+          <td><strong>Alimentación &amp; PAE</strong></td>
+          <td>50 / 90</td>
+          <td>PAE, alimentación escolar, víveres, catering</td>
+        </tr>
+        <tr>
+          <td><strong>Servicios generales &amp; Vigilancia</strong></td>
+          <td>76 / 92</td>
+          <td>aseo, limpieza, vigilancia, seguridad privada</td>
+        </tr>
+        <tr>
+          <td><strong>Interventoría &amp; Consultoría</strong></td>
+          <td>80 / 81</td>
+          <td>consultoría, interventoría, auditoría, estudios y diseños</td>
+        </tr>
+        <tr>
+          <td><strong>Logística &amp; Transporte</strong></td>
+          <td>78 / 25</td>
+          <td>transporte escolar, acarreo, repuestos, flota</td>
+        </tr>
+        <tr>
+          <td><strong>Educación &amp; Bienestar</strong></td>
+          <td>86 / 93</td>
+          <td>capacitación, formación, infancia, adulto mayor</td>
+        </tr>
+        <tr>
+          <td><strong>Medio ambiente &amp; Servicios públicos</strong></td>
+          <td>77 / 83</td>
+          <td>reforestación, alumbrado público, residuos sólidos</td>
+        </tr>
+        <tr>
+          <td><strong>Entidades TIC frecuentes</strong></td>
+          <td>—</td>
+          <td>MinTIC, Colombia Compra Eficiente, DIAN, Registraduría</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      El buscador filtra por coincidencia en nombre/descripción del procedimiento SECOP
+      (códigos UNSPSC ayudan cuando aparecen en el texto; las keywords en español del sector son clave).
+    </p>
+
+    <h2 id="telegram">6. Cómo obtener tu Chat ID</h2>
+    <ol class="howto">
+      <li>Abre Telegram y busca <strong>@Refactorii_bot</strong> o entra a
+        <a href="https://t.me/Refactorii_bot" target="_blank" rel="noopener">t.me/Refactorii_bot</a>.</li>
+      <li>Pulsa <strong>Iniciar</strong> o envía <code>/start</code>.</li>
+      <li>El bot responde con tu <strong>Chat ID</strong> (número).</li>
+      <li>Cópialo al campo <strong>Chat ID de Telegram</strong> del dashboard.</li>
+    </ol>
+
+    <h2 id="filtros">7. Filtros del formulario</h2>
+    <table>
+      <thead>
+        <tr><th>Campo</th><th>Qué hace</th><th>Consejo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Palabras clave / UNSPSC</strong></td>
+          <td>Lista separada por comas. Sale de los chips + edición manual.</td>
+          <td>Empieza con 1–2 verticales; evita listas enormes al inicio.</td>
+        </tr>
+        <tr>
+          <td><strong>Departamentos</strong></td>
+          <td>Filtra por ubicación (coma: Antioquia, Bogotá…).</td>
+          <td>Vacío = cobertura más amplia (según configuración del bot).</td>
+        </tr>
+        <tr>
+          <td><strong>Solo adjudicados</strong></td>
+          <td>Limita a procesos ya adjudicados.</td>
+          <td>Desmarcado = más oportunidades abiertas / en curso.</td>
+        </tr>
+        <tr>
+          <td><strong>Intervalo (min)</strong></td>
+          <td>Frecuencia del monitoreo automático (Enterprise).</td>
+          <td>Mín. 15 · Máx. 1440.</td>
+        </tr>
+        <tr>
+          <td><strong>Max. procesos por alerta</strong></td>
+          <td>Tope de ítems en el mensaje Telegram.</td>
+          <td>1–20. Empieza con 5–10.</td>
+        </tr>
+        <tr>
+          <td><strong>Días hacia atrás</strong></td>
+          <td>Ventana temporal de publicación.</td>
+          <td>7–365. 30–90 suele ser un buen punto de partida.</td>
+        </tr>
+        <tr>
+          <td><strong>Monitoreo automático</strong></td>
+          <td>Checkbox solo en Enterprise.</td>
+          <td>Actívalo tras validar filtros con una corrida manual.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="ejecutar">8. Guardar filtros y ejecutar</h2>
+    <ol class="howto">
+      <li>Pulsa <strong>Guardar filtros</strong> para persistir keywords, departamentos y Chat ID.</li>
+      <li>Pulsa <strong>Ejecutar ahora → Telegram</strong>.</li>
+      <li>Espera el estado en la tarjeta: éxito, sin resultados o error.</li>
+      <li>Revisa Telegram: deberías recibir el resumen de licitaciones encontradas.</li>
+    </ol>
+    <div class="note">
+      Cada clic en <strong>Ejecutar ahora</strong> consume <strong>1 unidad</strong> del wallet
+      (salvo el cupo/comportamiento especial de Enterprise con job horario).
+      Si el botón está deshabilitado, no hay ejecuciones disponibles o falta plan activo.
+    </div>
+
+    <h2 id="historial">9. Historial de consultas</h2>
+    <p>Debajo del formulario verás corridas previas con:</p>
+    <ul>
+      <li>Fecha y tipo (<strong>Manual</strong> / <strong>Automática</strong>).</li>
+      <li>Cantidad de licitaciones encontradas.</li>
+      <li>Si se envió o no a Telegram.</li>
+      <li>Texto del mensaje guardado (cuando existe).</li>
+    </ul>
+    <p>Úsalo para afinar keywords: si hay mucho ruido, quita términos genéricos; si hay silencio, añade sinónimos del sector.</p>
+
+    <h2 id="tips">10. Consejos prácticos</h2>
+    <ul>
+      <li><strong>Primera corrida:</strong> 1 vertical + departamento propio + 30–60 días hacia atrás.</li>
+      <li><strong>Software / TI:</strong> combina Tech &amp; Software + Entidades TIC (MinTIC, CCE).</li>
+      <li><strong>Obra civil:</strong> Infraestructura &amp; Obra + departamentos donde operas.</li>
+      <li><strong>PAE / salud:</strong> vertical específica; evita mezclar con obra en la misma corrida.</li>
+      <li><strong>Enterprise:</strong> valida con 1–2 ejecuciones manuales antes de dejar el monitoreo horario.</li>
+      <li><strong>Sin resultados:</strong> amplía días hacia atrás, quita departamentos o usa keywords más cortas del sector.</li>
+    </ul>
+
+    <p class="footer-note">
+      Refactorii · Inteligencia comercial SECOP II · Manual alineado al dashboard
+      <code>CompanyRpaDashboardView</code>. Impresión / PDF desde el botón superior.
+    </p>
+  </article>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('printBtn');
+      if (btn) btn.addEventListener('click', () => window.print());
+      if (new URLSearchParams(location.search).get('print') === '1') {
+        window.addEventListener('load', () => setTimeout(() => window.print(), 250));
+      }
+    })();
+  </script>
+</body>
+</html>

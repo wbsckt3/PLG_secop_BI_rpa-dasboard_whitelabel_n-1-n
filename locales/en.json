@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "SECOP II public tenders — UNSPSC verticals",
+    "description": "SECOP II Telegram alerts by vertical: tech, works, health, school meals, security, consulting, logistics, education and environment."
+  },
+  "nav": {
+    "home": "SECOP tenders home",
+    "main": "Main",
+    "language": "Language",
+    "benefits": "Benefits",
+    "how": "How it works",
+    "product": "Product",
+    "plans": "Plans",
+    "manual": "Manual PDF",
+    "cta": "Open product",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "SECOP II + Telegram · UNSPSC verticals",
+    "title": "Search public tenders on <em>SECOP II</em>",
+    "lead": "Business vertical presets: Tech & Software, Works, Health, School meals (PAE), Security, Consulting, Logistics, Education and Environment. Telegram alerts without decoding UNSPSC by hand.",
+    "cta": "Enter the dashboard",
+    "cta_manual": "Search manual",
+    "cta_secondary": "See how it works",
+    "badge1_strong": "55 segments",
+    "badge1_rest": "SECOP coverage",
+    "badge2_strong": "UNSPSC",
+    "badge2_rest": "ready verticals",
+    "badge3_strong": "Telegram",
+    "badge3_rest": "instant alerts"
+  },
+  "benefits": {
+    "tag": "Benefits",
+    "title": "From tech to school meals: verticals the State actually buys",
+    "lead": "Organize filters by public demand and investment — not by dozens of raw codes.",
+    "b1_title": "Tech, works and health",
+    "b1_text": "Software (8111/4323), infrastructure (7210/9512) and medical supplies (42/51) with sector keywords.",
+    "b2_title": "PAE, security and consulting",
+    "b2_text": "School feeding (50/90), cleaning and security (76/92), oversight and advisory (80/81).",
+    "b3_title": "Logistics, education and environment",
+    "b3_text": "Transport and fleets (78/25), training and welfare (86/93), reforestation and sanitation (77/83)."
+  },
+  "how": {
+    "tag": "How it works",
+    "title": "Three steps. Same dashboard journey.",
+    "lead": "Account → plan → SECOP verticals and Telegram.",
+    "s1_title": "1. Create your company account",
+    "s1_text": "Sign in with Google and complete your company profile. No long forms.",
+    "s2_title": "2. Choose and pay your plan",
+    "s2_text": "Starter, Pro, Pro+ or Enterprise via ePayco. Each manual run spends 1 wallet unit.",
+    "s3_title": "3. Pick UNSPSC verticals and Telegram",
+    "s3_text": "Apply presets (tech, works, health, PAE, security…), link @Refactorii_bot, then run now or enable hourly monitoring (Enterprise)."
+  },
+  "product": {
+    "tag": "Product",
+    "title": "SECOP II — Business verticals",
+    "lead": "The same dashboard presets: UNSPSC + keywords, wallet, history and Telegram.",
+    "f1_title": "10 ready verticals",
+    "f1_text": "Tech, Works, Health, PAE, Cleaning/Security, Consulting, Logistics, Education, Environment and ICT agencies.",
+    "f2_title": "Run now → Telegram",
+    "f2_text": "Launch an on-demand scan. Each manual run deducts 1 execution from your wallet.",
+    "f3_title": "Enterprise hourly",
+    "f3_text": "Automatic hourly monitoring without consuming wallet per job.",
+    "f4_title": "No UNSPSC decoding",
+    "f4_text": "Each vertical combines UNSPSC segments with operational sector keywords."
+  },
+  "plans": {
+    "tag": "Plans",
+    "title": "Execution wallet + hourly Enterprise",
+    "lead": "Prices in COP / 30 days. Pay with ePayco from the dashboard.",
+    "cta": "Choose a plan in the product",
+    "starter_tier": "STARTER",
+    "starter_headline": "4 runs / month",
+    "starter_price": "$280,000",
+    "starter_micro": "Ideal to validate SECOP verticals → Telegram",
+    "pro_tier": "PRO",
+    "pro_headline": "8 runs / month",
+    "pro_price": "$560,000",
+    "pro_micro": "More runs for sales teams",
+    "proplus_tier": "PRO+",
+    "proplus_headline": "30 runs / month",
+    "proplus_price": "$900,000",
+    "proplus_micro": "High volume of manual searches",
+    "enterprise_tier": "ENTERPRISE",
+    "enterprise_headline": "Automatic hourly monitoring",
+    "enterprise_price": "$1,200,000",
+    "enterprise_micro": "Hourly job + priority support",
+    "feat_telegram": "Telegram alerts",
+    "feat_filters": "Multi-sector UNSPSC verticals",
+    "feat_cloud": "No software install",
+    "feat_wallet": "Execution wallet",
+    "feat_hourly": "Automatic hourly job",
+    "feat_support": "Priority support"
+  },
+  "cta": {
+    "title": "Turn on SECOP monitoring today",
+    "text": "Sign in with Google, pick a plan and receive opportunities by vertical — tech, works, health, PAE and more — on Telegram.",
+    "button": "Open SECOP II search",
+    "manual": "Download manual PDF",
+    "note": "Product · Refactorii"
+  },
+  "footer": {
+    "blurb": "SECOP II tenders: from a UNSPSC vertical to an actionable Telegram alert.",
+    "product": "Product",
+    "enter": "Enter the dashboard",
+    "manual": "Search manual",
+    "how": "How it works",
+    "plans": "Plans",
+    "legal": "Refactorii"
+  }
+}

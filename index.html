@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Alertas de licitaciones SECOP II en Telegram." data-i18n-meta="meta.description" />
+  <meta name="theme-color" content="#0d9488" />
+  <title data-i18n="meta.title">Inteligencia comercial SECOP — Contratación pública</title>
+  <link rel="icon" href="assets/logo-p2l.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --violet: #7c3aed;
+      --orange: #f97316;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --header-h: 72px;
+      --login: https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+    .container { width: min(1140px, calc(100% - 32px)); margin-inline: auto; }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .site-header.is-scrolled {
+      border-color: var(--line);
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+    }
+    .site-header__inner {
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand__logo {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .brand__text { font-size: 0.95rem; line-height: 1.15; }
+    .brand__text span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav a {
+      padding: 8px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: var(--muted);
+    }
+    .nav a:hover { color: var(--ink); background: var(--teal-50); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-switch {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      border: 1px solid var(--teal-200); background: var(--teal-50);
+    }
+    .lang-switch__btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      color: var(--teal-700); letter-spacing: 0.02em;
+    }
+    .lang-switch__btn--active {
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+      color: #fff; box-shadow: 0 6px 16px rgba(13,148,136,0.3);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+      color: var(--white);
+      box-shadow: 0 10px 28px rgba(13,148,136,0.35);
+    }
+    .btn--primary:hover { box-shadow: 0 14px 32px rgba(13,148,136,0.42); }
+    .btn--outline {
+      border: 2px solid var(--teal-200); color: var(--teal-700); background: var(--white);
+    }
+    .btn--outline:hover { background: var(--teal-50); }
+    .btn--lg { padding: 14px 28px; font-size: 1rem; }
+
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--line); align-items: center; justify-content: center;
+      font-size: 1.35rem; color: var(--ink);
+    }
+
+    .hero {
+      padding: calc(var(--header-h) + 48px) 0 72px;
+      background:
+        radial-gradient(ellipse 80% 60% at 100% 0%, rgba(20,184,166,0.18), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 0% 80%, rgba(249,115,22,0.08), transparent 55%),
+        linear-gradient(180deg, #f8fffe 0%, #ffffff 100%);
+      overflow: hidden;
+    }
+    .hero__grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+    }
+    .hero__eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--teal-50); border: 1px solid var(--teal-200);
+      color: var(--teal-700); font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero__title {
+      margin: 0 0 16px; font-size: clamp(2rem, 4.8vw, 3.2rem);
+      line-height: 1.08; letter-spacing: -0.03em; font-weight: 800;
+    }
+    .hero__title em { font-style: normal; color: var(--teal-600); }
+    .hero__lead {
+      margin: 0 0 28px; font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--muted); max-width: 36rem;
+    }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero__badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero__badge {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      padding: 8px 12px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--line); font-size: 0.85rem; color: var(--muted);
+    }
+    .hero__badge strong { color: var(--ink); }
+
+    .hero-card {
+      position: relative;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .hero-card__steps { display: flex; flex-direction: column; gap: 14px; }
+    .journey-step {
+      display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start;
+      padding: 14px; border-radius: 14px; border: 1px solid transparent;
+    }
+    .journey-step--teal { background: #f0fdf9; border-color: #99f6e4; }
+    .journey-step--violet { background: #f5f3ff; border-color: #ddd6fe; }
+    .journey-step--orange { background: #fff7ed; border-color: #fed7aa; }
+    .journey-step__n {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 1.05rem;
+    }
+    .journey-step--teal .journey-step__n { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+    .journey-step--violet .journey-step__n { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .journey-step--orange .journey-step__n { background: linear-gradient(135deg, #fb923c, #c2410c); }
+    .journey-step strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+    .journey-step p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .section { padding: 72px 0; }
+    .section--alt { background: #f8fafc; }
+    .section__tag {
+      display: inline-block; margin-bottom: 10px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal-600);
+    }
+    .section__title {
+      margin: 0 0 12px; font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      letter-spacing: -0.02em; font-weight: 800;
+    }
+    .section__lead { margin: 0 0 36px; color: var(--muted); max-width: 40rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      padding: 24px 20px; border-radius: var(--radius);
+      background: #fff; border: 1px solid var(--line);
+    }
+    .card__icon {
+      width: 42px; height: 42px; border-radius: 12px; margin-bottom: 14px;
+      display: grid; place-items: center; font-size: 1.2rem;
+      background: var(--teal-50); color: var(--teal-700); font-weight: 800;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step {
+      padding: 24px 20px; border-radius: var(--radius);
+      background: #fff; border: 1px solid var(--line); position: relative;
+    }
+    .step__n {
+      width: 36px; height: 36px; border-radius: 10px; margin-bottom: 14px;
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+    }
+    .step h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .feature {
+      display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start;
+      padding: 20px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line);
+    }
+    .feature__icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 1.1rem;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+    }
+    .feature:nth-child(2) .feature__icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .feature:nth-child(3) .feature__icon { background: linear-gradient(135deg, #fb923c, #c2410c); }
+    .feature:nth-child(4) .feature__icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .feature h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .plan {
+      padding: 22px 18px; border-radius: 16px; background: #fff;
+      border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; min-height: 100%;
+    }
+    .plan--starter { border-top: 4px solid #22c55e; }
+    .plan--pro { border-top: 4px solid #3b82f6; }
+    .plan--proplus { border-top: 4px solid #8b5cf6; }
+    .plan--enterprise { border-top: 4px solid #ef4444; }
+    .plan__tier { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); }
+    .plan h3 { margin: 0; font-size: 1.05rem; }
+    .plan__price { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--teal-700); }
+    .plan__micro { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .plan ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .plan li { margin: 0.35em 0; }
+    .plan .btn { margin-top: 8px; width: 100%; }
+
+    .cta-band {
+      margin: 24px 0 72px; padding: 40px 32px; border-radius: 24px;
+      background: linear-gradient(135deg, #0d9488, #047857);
+      color: #fff; text-align: center;
+      box-shadow: 0 20px 50px rgba(13,148,136,0.35);
+    }
+    .cta-band h2 { margin: 0 0 10px; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+    .cta-band p { margin: 0 auto 22px; opacity: 0.92; max-width: 520px; }
+    .cta-band .btn--outline {
+      border-color: rgba(255,255,255,0.55); color: #fff; background: rgba(255,255,255,0.12);
+    }
+    .cta-band .btn--outline:hover { background: rgba(255,255,255,0.22); }
+    .cta-band__note { margin: 16px 0 0; font-size: 0.82rem; opacity: 0.75; }
+
+    .site-footer {
+      padding: 40px 0 28px; border-top: 1px solid var(--line); background: #f8fafc;
+    }
+    .site-footer__grid {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; margin-bottom: 28px;
+    }
+    .site-footer p { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; max-width: 28rem; }
+    .site-footer h4 { margin: 0 0 12px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .site-footer ul { list-style: none; margin: 0; padding: 0; }
+    .site-footer li { margin: 8px 0; }
+    .site-footer a { font-weight: 600; color: var(--ink); }
+    .site-footer a:hover { color: var(--teal-600); }
+    .site-footer__legal {
+      padding-top: 18px; border-top: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero__grid, .cards, .steps, .features, .plans, .site-footer__grid {
+        grid-template-columns: 1fr;
+      }
+      .plans { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; }
+      .nav.is-open {
+        display: flex; flex-direction: column; position: absolute;
+        top: var(--header-h); left: 0; right: 0; padding: 16px;
+        background: #fff; border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 30px rgba(15,23,42,0.08);
+      }
+      .menu-toggle { display: inline-flex; }
+      .header-cta-desktop { display: none; }
+    }
+    @media (max-width: 640px) {
+      .plans { grid-template-columns: 1fr; }
+      .hero__ctas .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" data-i18n-aria="nav.home" aria-label="Inteligencia comercial inicio">
+        <img class="brand__logo" src="assets/logo-p2l.png" alt="Refactorii" width="40" height="40" />
+        <div class="brand__text">
+          Inteligencia comercial
+          <span>Licitaciones · SECOP II</span>
+        </div>
+      </a>
+      <nav class="nav" id="mainNav" data-i18n-aria="nav.main" aria-label="Principal">
+        <a href="#beneficios" data-i18n="nav.benefits">Beneficios</a>
+        <a href="#como" data-i18n="nav.how">Cómo funciona</a>
+        <a href="#producto" data-i18n="nav.product">Producto</a>
+        <a href="#planes" data-i18n="nav.plans">Planes</a>
+        <a href="manual.html?print=1" data-i18n="nav.manual">Manual PDF</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" data-i18n-aria="nav.language" aria-label="Idioma">
+          <button type="button" class="lang-switch__btn lang-switch__btn--active" data-set-locale="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-switch__btn" data-set-locale="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--primary header-cta-desktop" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="nav.cta">Abrir producto</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" data-i18n-aria="nav.menu_open" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__eyebrow" data-i18n="hero.eyebrow">SECOP II + Telegram · Verticales UNSPSC</div>
+          <h1 class="hero__title" data-i18n="hero.title" data-i18n-html>Busca licitaciones públicas en <em>SECOP II</em></h1>
+          <p class="hero__lead" data-i18n="hero.lead">
+            Presets por vertical de negocio: Tech & Software, Obra, Salud, PAE, Vigilancia, Consultoría, Logística, Educación y Ambiente. Alertas en Telegram sin descifrar UNSPSC a mano.
+          </p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="hero.cta">Entrar al dashboard</a>
+            <a class="btn btn--outline btn--lg" href="manual.html" data-i18n="hero.cta_manual">Manual de búsqueda</a>
+            <a class="btn btn--outline btn--lg" href="#como" data-i18n="hero.cta_secondary">Ver cómo funciona</a>
+          </div>
+          <div class="hero__badges">
+            <span class="hero__badge"><strong data-i18n="hero.badge1_strong">55 segmentos</strong> <span data-i18n="hero.badge1_rest">cobertura SECOP</span></span>
+            <span class="hero__badge"><strong data-i18n="hero.badge2_strong">UNSPSC</strong> <span data-i18n="hero.badge2_rest">verticales listas</span></span>
+            <span class="hero__badge"><strong data-i18n="hero.badge3_strong">Telegram</strong> <span data-i18n="hero.badge3_rest">alertas al instante</span></span>
+          </div>
+        </div>
+        <aside class="hero-card" aria-hidden="true">
+          <div class="hero-card__steps">
+            <div class="journey-step journey-step--teal">
+              <div class="journey-step__n">1</div>
+              <div>
+                <strong data-i18n="how.s1_title">1. Crea la cuenta de tu empresa</strong>
+                <p data-i18n="how.s1_text">Entra con Google y completa los datos de tu empresa. Sin formularios largos.</p>
+              </div>
+            </div>
+            <div class="journey-step journey-step--violet">
+              <div class="journey-step__n">2</div>
+              <div>
+                <strong data-i18n="how.s2_title">2. Elige y paga tu plan</strong>
+                <p data-i18n="how.s2_text">Starter, Pro, Pro+ o Enterprise con ePayco. Cada ejecución manual consume 1 unidad de wallet.</p>
+              </div>
+            </div>
+            <div class="journey-step journey-step--orange">
+              <div class="journey-step__n">3</div>
+              <div>
+                <strong data-i18n="how.s3_title">3. Elige verticales UNSPSC y Telegram</strong>
+                <p data-i18n="how.s3_text">Aplica presets (tech, obra, salud, PAE, vigilancia…), vincula @Refactorii_bot y ejecuta o deja el monitoreo automático (Enterprise).</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section__tag" data-i18n="benefits.tag">Beneficios</div>
+        <h2 class="section__title" data-i18n="benefits.title">De tech a PAE: verticales que el Estado sí compra</h2>
+        <p class="section__lead" data-i18n="benefits.lead">Organiza filtros por demanda e inversión pública — no por decenas de códigos sueltos.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon">🏗</div>
+            <h3 data-i18n="benefits.b1_title">Tech, obra y salud</h3>
+            <p data-i18n="benefits.b1_text">Software (8111/4323), infraestructura (7210/9512) e insumos médicos (42/51) con keywords de sector.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">⌘</div>
+            <h3 data-i18n="benefits.b2_title">PAE, vigilancia y consultoría</h3>
+            <p data-i18n="benefits.b2_text">Alimentación escolar (50/90), aseo y seguridad (76/92), interventoría y asesoría (80/81).</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">☁</div>
+            <h3 data-i18n="benefits.b3_title">Logística, educación y ambiente</h3>
+            <p data-i18n="benefits.b3_text">Transporte y flotas (78/25), capacitación y bienestar (86/93), reforestación y saneamiento (77/83).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="como">
+      <div class="container">
+        <div class="section__tag" data-i18n="how.tag">Cómo funciona</div>
+        <h2 class="section__title" data-i18n="how.title">Tres pasos. Misma dinámica del dashboard.</h2>
+        <p class="section__lead" data-i18n="how.lead">Cuenta → plan → verticales SECOP y Telegram.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="step__n">1</div>
+            <h3 data-i18n="how.s1_title">1. Crea la cuenta de tu empresa</h3>
+            <p data-i18n="how.s1_text">Entra con Google y completa los datos de tu empresa. Sin formularios largos.</p>
+          </article>
+          <article class="step">
+            <div class="step__n">2</div>
+            <h3 data-i18n="how.s2_title">2. Elige y paga tu plan</h3>
+            <p data-i18n="how.s2_text">Starter, Pro, Pro+ o Enterprise con ePayco. Cada ejecución manual consume 1 unidad de wallet.</p>
+          </article>
+          <article class="step">
+            <div class="step__n">3</div>
+            <h3 data-i18n="how.s3_title">3. Elige verticales UNSPSC y Telegram</h3>
+            <p data-i18n="how.s3_text">Aplica presets (tech, obra, salud, PAE, vigilancia…), vincula @Refactorii_bot y ejecuta o deja el monitoreo automático (Enterprise).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="producto">
+      <div class="container">
+        <div class="section__tag" data-i18n="product.tag">Producto</div>
+        <h2 class="section__title" data-i18n="product.title">SECOP II — Verticales de negocio</h2>
+        <p class="section__lead" data-i18n="product.lead">Los mismos presets del dashboard: UNSPSC + keywords, wallet, historial y Telegram.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="feature__icon">⌕</div>
+            <div>
+              <h3 data-i18n="product.f1_title">10 verticales listas</h3>
+              <p data-i18n="product.f1_text">Tech, Obra, Salud, PAE, Aseo/Vigilancia, Consultoría, Logística, Educación, Ambiente y entidades TIC.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">▶</div>
+            <div>
+              <h3 data-i18n="product.f2_title">Ejecutar ahora → Telegram</h3>
+              <p data-i18n="product.f2_text">Lanza un escaneo bajo demanda. Cada corrida manual descuenta 1 ejecución de tu wallet.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">⟳</div>
+            <div>
+              <h3 data-i18n="product.f3_title">Enterprise cada hora</h3>
+              <p data-i18n="product.f3_text">Monitoreo automático horario sin consumir wallet por job. Ideal para equipos comerciales activos.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">☰</div>
+            <div>
+              <h3 data-i18n="product.f4_title">Sin descifrar UNSPSC</h3>
+              <p data-i18n="product.f4_text">Cada vertical combina segmentos UNSPSC y palabras clave operativas del sector.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="planes">
+      <div class="container">
+        <div class="section__tag" data-i18n="plans.tag">Planes</div>
+        <h2 class="section__title" data-i18n="plans.title">Wallet de ejecuciones + Enterprise horario</h2>
+        <p class="section__lead" data-i18n="plans.lead">Precios en COP / 30 días. Paga con ePayco desde el dashboard.</p>
+        <div class="plans">
+          <article class="plan plan--starter">
+            <div class="plan__tier" data-i18n="plans.starter_tier">STARTER</div>
+            <h3 data-i18n="plans.starter_headline">4 ejecuciones / mes</h3>
+            <p class="plan__price" data-i18n="plans.starter_price">$280.000</p>
+            <p class="plan__micro" data-i18n="plans.starter_micro">Ideal para validar verticales SECOP → Telegram</p>
+            <ul>
+              <li data-i18n="plans.feat_telegram">Alertas Telegram</li>
+              <li data-i18n="plans.feat_filters">Verticales UNSPSC multi-sector</li>
+              <li data-i18n="plans.feat_cloud">Sin instalar software</li>
+              <li data-i18n="plans.feat_wallet">Wallet de ejecuciones</li>
+            </ul>
+            <a class="btn btn--outline" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="plans.cta">Elegir plan en el producto</a>
+          </article>
+          <article class="plan plan--pro">
+            <div class="plan__tier" data-i18n="plans.pro_tier">PRO</div>
+            <h3 data-i18n="plans.pro_headline">8 ejecuciones / mes</h3>
+            <p class="plan__price" data-i18n="plans.pro_price">$560.000</p>
+            <p class="plan__micro" data-i18n="plans.pro_micro">Más corridas para equipos comerciales</p>
+            <ul>
+              <li data-i18n="plans.feat_telegram">Alertas Telegram</li>
+              <li data-i18n="plans.feat_filters">Verticales UNSPSC multi-sector</li>
+              <li data-i18n="plans.feat_cloud">Sin instalar software</li>
+              <li data-i18n="plans.feat_wallet">Wallet de ejecuciones</li>
+            </ul>
+            <a class="btn btn--outline" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="plans.cta">Elegir plan en el producto</a>
+          </article>
+          <article class="plan plan--proplus">
+            <div class="plan__tier" data-i18n="plans.proplus_tier">PRO+</div>
+            <h3 data-i18n="plans.proplus_headline">30 ejecuciones / mes</h3>
+            <p class="plan__price" data-i18n="plans.proplus_price">$900.000</p>
+            <p class="plan__micro" data-i18n="plans.proplus_micro">Alto volumen de búsquedas manuales</p>
+            <ul>
+              <li data-i18n="plans.feat_telegram">Alertas Telegram</li>
+              <li data-i18n="plans.feat_filters">Verticales UNSPSC multi-sector</li>
+              <li data-i18n="plans.feat_cloud">Sin instalar software</li>
+              <li data-i18n="plans.feat_wallet">Wallet de ejecuciones</li>
+            </ul>
+            <a class="btn btn--outline" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="plans.cta">Elegir plan en el producto</a>
+          </article>
+          <article class="plan plan--enterprise">
+            <div class="plan__tier" data-i18n="plans.enterprise_tier">ENTERPRISE</div>
+            <h3 data-i18n="plans.enterprise_headline">Monitoreo automático cada hora</h3>
+            <p class="plan__price" data-i18n="plans.enterprise_price">$1.200.000</p>
+            <p class="plan__micro" data-i18n="plans.enterprise_micro">Job horario + soporte prioritario</p>
+            <ul>
+              <li data-i18n="plans.feat_telegram">Alertas Telegram</li>
+              <li data-i18n="plans.feat_filters">Verticales UNSPSC multi-sector</li>
+              <li data-i18n="plans.feat_hourly">Job automático cada hora</li>
+              <li data-i18n="plans.feat_support">Soporte prioritario</li>
+            </ul>
+            <a class="btn btn--primary" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="plans.cta">Elegir plan en el producto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cta-band">
+        <h2 data-i18n="cta.title">Activa el monitoreo SECOP hoy</h2>
+        <p data-i18n="cta.text">Entra con Google, elige un plan y recibe oportunidades por vertical — tech, obra, salud, PAE y más — en Telegram.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+          <a class="btn btn--outline btn--lg" href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="cta.button">Abrir búsqueda SECOP II</a>
+          <a class="btn btn--outline btn--lg" href="manual.html?print=1" data-i18n="cta.manual">Descargar manual PDF</a>
+        </div>
+        <p class="cta-band__note" data-i18n="cta.note">Producto · Refactorii</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a href="#top" class="brand">
+            <img class="brand__logo" src="assets/logo-p2l.png" alt="Refactorii" width="40" height="40" />
+            <div class="brand__text">
+              Inteligencia comercial
+              <span>SECOP II · verticales UNSPSC</span>
+            </div>
+          </a>
+          <p data-i18n="footer.blurb">Licitaciones SECOP II: de una vertical UNSPSC a una alerta accionable en Telegram.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.product">Producto</h4>
+          <ul>
+            <li><a href="https://www.refactorii.com/p2l-tenant/?redirect=/rpa-dashboard" data-i18n="footer.enter">Entrar al dashboard</a></li>
+            <li><a href="manual.html" data-i18n="footer.manual">Manual de búsqueda</a></li>
+            <li><a href="#como" data-i18n="footer.how">Cómo funciona</a></li>
+            <li><a href="#planes" data-i18n="footer.plans">Planes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__legal" data-i18n="footer.legal">Refactorii</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/i18next.min.js"></script>
+  <script src="scripts/locales-embed.js"></script>
+  <script src="scripts/i18n.js"></script>
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      }, { passive: true });
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => nav.classList.remove('is-open'));
+      });
+    })();
+  </script>
+</body>
+</html>
